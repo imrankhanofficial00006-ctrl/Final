@@ -1,0 +1,21 @@
+REACT CHANNEL COMMANDS — Abdul MD (har command alag plugin, koi naam aapas mein nahi takraata)
+
+Abdul MD (apna)   plugins/channel/reactch.js
+  .rch  .reactch  .reactchannel  .rchboost      multi-session swarm + free APIs + boost panel
+
+Furina            
+  .furirch   <link> <emoji,emoji>               Kaze/Anzz flow, 60s cooldown   (plugins/channel/rch-furina.js)
+  .furirch2  <link> <emoji> <emoji>             whyux API, keys rotate hoti hain (plugins/channel/rch-furina2.js)
+
+Haimiya
+  .haimirch  <link> <emoji>                     native -> Kureza -> Cloud, free 3 / premium 5 per din (rch-haimiya.js)
+  .haimiaddrch <jumlah> <user>                  owner: bonus limit dena
+  .haimirch2 <link> [emoji]                     faa -> native -> cloud, bot limit se (rch-haimiya2.js)
+  .haimirch3 <link> [emoji]                     Xrina API (rch-haimiya3.js)
+  .haimirch4 <link> [emoji]                     Cloud API only (rch-haimiya4.js)
+
+Rimuru
+  .rimurch   <link> <emoji>                     premium only, 10s cooldown, api-faa (rch-rimuru.js)
+  (Rimuru ke .rch/.reactch/.frch/.fakerch/.fakereactch paanchon bilkul ek jaise the, isliye ek hi command)
+
+API keys: settings.js -> global.rchKeys  (env se override: RCH_WHYUX_KEYS, RCH_ANZZ_KEY, RCH_SUPABASE_KEY, KUREZA_KEY)

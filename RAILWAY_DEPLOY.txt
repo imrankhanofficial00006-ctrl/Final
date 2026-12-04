@@ -1,0 +1,62 @@
+ABDUL MD — RAILWAY + TELEGRAM GUIDE
+
+A) TELEGRAM BOT BANAYEIN
+1. Telegram par @BotFather → /newbot → token copy karein.
+
+B) GITHUB
+2. PRIVATE GitHub repo banayein aur ye sari files upload karein (.env upload NA karein).
+   Dockerfile repo ke root mein honi chahiye.
+
+C) RAILWAY
+3. New Project → Deploy from GitHub repo → apna repo.
+4. Variables → Raw Editor (.env.example dekhein). Zaroori:
+     DATA_DIR=/app/data
+     OWNER_NUMBER=923XXXXXXXXX
+     OWNER_MENU_PASSWORD=strong-password
+     TELEGRAM_BOT_TOKEN=token
+     TELEGRAM_OWNER_ID=aap-ki-id      (optional)
+5. Service par Volume add karein, Mount Path: /app/data
+6. Settings → Deploy → Healthcheck Path: /health  (timeout 300)
+   Settings → Networking → Generate Domain
+7. Sirf 1 replica rakhein (warna WhatsApp session kharab hota hai).
+
+D) PEHLI DAFA
+8. Telegram bot mein Start dabayein. TELEGRAM_OWNER_ID khali ho to "Owner Claim" button dabakar Deploy Logs wala code bhejein.
+9. Main bot: Admin Panel → Pair Main Bot (ya website → Menu).
+10. Users ke liye pairing: Admin Panel → Public Pair: ON (default OFF).
+
+E) UPDATE
+- Naya code GitHub par push karein → Railway khud redeploy karta hai; sessions Volume mein safe.
+- Paired user WhatsApp par .update likhe → us ka bot restart ho kar latest code par aa jata hai.
+- Owner .update → plugins reload + GitHub check.  .update restart → server restart.
+
+F) TELEGRAM BUTTONS (commands likhne ki zaroorat nahi, sirf pehli dafa Start)
+Menu : Pair, Unpair, Pair List, Status, Update, Restart My Bot, APIs, Support, Help, Admin Panel
+Admin: Users, Admin List, All Pairs, Servers, Broadcast, Premium, Ban, Unban, API List, Update
+Owner: Add/Delete API, Add/Remove Admin, Public Pair, Set Limit, Pair Main Bot, Backup,
+       Upload Update, Update History, Rollback, Restart Server
+Colours: green = add/confirm, red = delete/ban/cancel, blue = baqi (Telegram app updated honi chahiye)
+
+G) NAYI API
+- Name + Key: Admin Panel → Add API → Naya Name + Key. (naam GEMINI_API_KEY jaisa ho to features khud use karte hain)
+- Custom URL: https://site.com/api?q={q}&key={key}  → WhatsApp: .api naam text | Telegram: APIs button -> Run
+  Nayi key ka naam sirf save hota hai; koi purana feature usay tabhi use karega jab us ka code wohi naam parhta ho.
+
+H) TELEGRAM SE ZIP UPDATE (sirf owner)
+- Zip mein sirf nayi/badli files: update.txt, plugins/..., lib/...  (20MB tak)
+- Bot ko zip bhejein -> preview -> Install + Restart. Syntax error ho to install nahi hoti.
+- Bot start na ho to auto rollback; Rollback Update button se khud bhi; Update History button.
+- Paired user WhatsApp par .update likhe to naye changes ka message milta hai.
+- package.json / naye npm packages ke liye GitHub deploy zaroori hai. File delete karna zip se nahi hota.
+- Volume (/app/data) zaroori hai. Start command: node start.js
+- GitHub par wohi file badal kar deploy karein to GitHub wali version lagti hai.
+
+I) NAYI API -> WHATSAPP COMMAND
+Admin Panel -> Add API -> "Nayi API -> WhatsApp command" -> naam (weather) -> URL (https://site.com/x?q={q}&key={key}) -> key
+-> "Sab paired users" ya "Sirf owner". WhatsApp par: .weather Lahore   (list: .apilist)
+Jawab text, JSON (result/data/message...), image, video ya audio ho sakta hai. Sirf GET APIs.
+
+J) .ENV TELEGRAM SE (sirf owner)
+Admin Panel -> .env Settings: Add/Edit, Paste, Delete. Ya .env file bot ko attach kar ke bhejein -> Save -> Restart.
+Values Volume mein database/env.json mein rehti hain aur Railway Variables se upar chalti hain.
+Ye sirf Railway se set hote hain: TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID, DATA_DIR, PORT, RAILWAY_*, NODE_OPTIONS, PATH.
